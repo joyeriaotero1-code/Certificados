@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificados - Joyería Otero</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 90%;
+      max-width: 1200px;
+      gap: 40px;
+    }
+
+    .text-section {
+      flex: 1 1 400px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: 2rem;
+      color: #000;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      padding: 12px 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 250px;
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #6a0dad, #b84dd3);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    p {
+      font-size: 14px;
+      color: #333;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      flex: 1 1 350px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .logo img {
+      width: 100%;
+      max-width: 300px;
+      transform: scale(1.25);
+    }
+
+    iframe {
+      width: 90%;
+      height: 80vh;
+      border: none;
+      margin-top: 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .logo img {
+        max-width: 220px;
+        transform: scale(1);
+      }
+
+      iframe {
+        height: 70vh;
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://joyeriaotero.odoo.com/web/image/7828-2198b83b/ChatGPT%20Image%2018%20oct%202025%2C%2012_53_02.webp" alt="Logo Joyería Otero">
+    </div>
+    <div class="text-section">
+      <h1>Digita el número de certificado</h1>
+      <div class="search-box">
+        <input type="text" id="codigoInput" placeholder="Buscar certificado">
+        <button onclick="buscarPDF()">Buscar</button>
+      </div>
+      <p>
+        La consulta de reporte gemológico del laboratorio de Joyería Otero es un archivo en PDF que contiene información del reporte original para confirmación o verificación de datos de dicho reporte; este archivo está sujeto a limitaciones.
+      </p>
+    </div>
+  </div>
+
+  <iframe id="visorPDF" src="" style="display:none;"></iframe>
+
+  <script>
+    const input = document.getElementById("codigoInput");
+    const iframe = document.getElementById("visorPDF");
+
+    function buscarPDF() {
+      const codigo = input.value.trim();
+      if (codigo) {
+        const pdfUrl = `certificados/${codigo}.pdf`;
+        iframe.src = pdfUrl;
+        iframe.style.display = "block";
+      } else {
+        alert("Por favor, digita un número de certificado válido.");
+      }
+    }
+
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        buscarPDF();
+      }
+    });
+  </script>
+</body>
+</html>
